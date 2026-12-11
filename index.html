@@ -225,6 +225,38 @@ footer {text-align:center;padding:25px;color:#9aa0aa;font-size:12px}
       <button onclick="countWords()">Count words</button>
     </div>
   </section>
+  
+<section id="teacher" class="section">
+  <div class="card">
+    <h2>My AI English Teacher 🤖</h2>
+    <p class="muted">Your personal English learning assistant</p>
+
+    <h3>What would you like to practise today?</h3>
+
+    <button onclick="teacherTask('Grammar')">Grammar</button>
+    <button onclick="teacherTask('Vocabulary')">Vocabulary</button>
+    <button onclick="teacherTask('Speaking')">Speaking</button>
+    <button onclick="teacherTask('Writing')">Writing</button>
+
+    <div class="word">
+      <strong id="teacherTopic">Choose your lesson</strong>
+      <p id="teacherDescription">Your English journey starts here!</p>
+    </div>
+
+    <h3>Ask your teacher</h3>
+
+    <textarea id="teacherQuestion" rows="4"
+      placeholder="Write your question in English or Russian..."></textarea>
+
+    <button class="primary" onclick="askTeacher()">Submit question</button>
+
+    <div class="card" style="background:#f4f7fc">
+      <h3>Teacher's response</h3>
+      <p id="teacherAnswer">Your lesson will appear here.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>MY ENGLISH ACADEMY · LEARN · GROW · DISCOVER</footer>
@@ -288,7 +320,48 @@ function countWords() {
  document.getElementById('wordCount').textContent=count+' words';
 }
 
+function teacherTask(topic) {
+  const lessons = {
+    Grammar: {
+      title: "Grammar practice",
+      description: "Write 5 sentences using Present Simple. Remember: He / She / It + verb-s."
+    },
+    Vocabulary: {
+      title: "Vocabulary practice",
+      description: "Learn these words: opportunity, improve, achieve, experience, confident. Write one sentence with each word."
+    },
+    Speaking: {
+      title: "Speaking practice",
+      description: "Introduce yourself in English. Talk about your studies, hobbies and future dreams."
+    },
+    Writing: {
+      title: "Writing practice",
+      description: "Write a short paragraph about why you want to learn English."
+    }
+  };
+
+  document.getElementById("teacherTopic").textContent =
+    lessons[topic].title;
+
+  document.getElementById("teacherDescription").textContent =
+    lessons[topic].description;
+}
+
+function askTeacher() {
+  const question = document.getElementById("teacherQuestion").value.trim();
+  const answer = document.getElementById("teacherAnswer");
+
+  if (!question) {
+    answer.textContent = "Please write your question first!";
+    return;
+  }
+
+  answer.textContent =
+    "Your question: " + question +
+    ". This is a demo version. AI connection will be added in the next stage!";
+}
 let seconds=1500,interval=null;
+  
 function displayTimer() {
  document.getElementById('timer').textContent=
  String(Math.floor(seconds/60)).padStart(2,'0')+':'+
