@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My English Academy</title>
+<style>
+:root {
+  --blue:#91b9dc;
+  --pink:#f1c8d8;
+  --bg:#f8f8fb;
+  --ink:#303747;
+  --muted:#7d8492;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:linear-gradient(120deg,#dceafa,#f9e3ed);
+  padding:28px 20px;
+}
+header small {letter-spacing:3px;color:#657b9b}
+header h1 {font-size:30px;margin:12px 0 6px}
+header p {color:#68758a}
+main {max-width:850px;margin:auto;padding:18px}
+.card {
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 3px 15px #3037470b;
+}
+h2 {font-size:20px;margin-top:0}
+h3 {font-size:17px}
+.muted {color:var(--muted);font-size:14px}
+.progress {
+  height:10px;background:#edf0f5;
+  border-radius:20px;overflow:hidden;
+}
+#progressBar {
+  height:100%;width:0;background:var(--blue);
+  transition:.3s;
+}
+button {
+  border:0;border-radius:12px;
+  padding:12px 16px;
+  background:#e4edf8;color:#354963;
+  font-weight:bold;cursor:pointer;
+  margin:4px 3px 4px 0;
+}
+button.active,button.primary {
+  background:#91b9dc;color:white;
+}
+button.pink {background:#f6e1ea;color:#80566b}
+nav {
+  display:flex;gap:7px;overflow-x:auto;
+  padding:12px 0;
+}
+nav button {white-space:nowrap}
+.section {display:none}
+.section.active {display:block}
+.lesson {
+  display:flex;align-items:center;
+  gap:12px;padding:12px 0;
+  border-bottom:1px solid #eee;
+}
+.lesson input {width:20px;height:20px;accent-color:#83aaca}
+.word {
+  background:#f4f7fc;padding:18px;
+  border-radius:14px;text-align:center;
+  margin:12px 0;
+}
+.word strong {font-size:25px;display:block;margin:8px}
+textarea,input[type=text] {
+  width:100%;padding:13px;
+  border:1px solid #dce1e9;
+  border-radius:12px;font:inherit;
+  margin:8px 0;
+}
+.timer {font-size:35px;font-weight:bold;text-align:center}
+footer {text-align:center;padding:25px;color:#9aa0aa;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <small>YOUR PERSONAL LEARNING SPACE</small>
+  <h1>My English Academy ✦</h1>
+  <p>From A2 to confident B2 · July 2027</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Welcome to your academy! 🌷</h2>
+    <p class="muted">Every day is a little step towards your goal.</p>
+    <h3>My learning progress</h3>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="progressText" class="muted">0 completed lessons</p>
+  </div>
+
+  <nav>
+    <button class="active" onclick="show('home',this)">Home</button>
+    <button onclick="show('grammar',this)">Grammar</button>
+    <button onclick="show('vocabulary',this)">Vocabulary</button>
+    <button onclick="show('reading',this)">Reading</button>
+    <button onclick="show('listening',this)">Listening</button>
+    <button onclick="show('writing',this)">Writing</button>
+  </nav>
+
+  <section id="home" class="section active">
+    <div class="card">
+      <h2>Today's study plan ☀️</h2>
+      <p class="muted">90 minutes of English every day</p>
+      <div id="tasks">
+        <label class="lesson"><input type="checkbox"> Grammar — 20 min</label>
+        <label class="lesson"><input type="checkbox"> Vocabulary — 15 min</label>
+        <label class="lesson"><input type="checkbox"> Reading — 15 min</label>
+        <label class="lesson"><input type="checkbox"> Listening — 15 min</label>
+        <label class="lesson"><input type="checkbox"> Writing — 15 min</label>
+        <label class="lesson"><input type="checkbox"> Speaking & revision — 10 min</label>
+      </div>
+      <button class="primary" onclick="saveTasks()">Save today's progress</button>
+    </div>
+
+    <div class="card">
+      <h2>Study timer ⏱</h2>
+      <div class="timer" id="timer">25:00</div>
+      <div style="text-align:center">
+        <button onclick="startTimer()">Start</button>
+        <button class="pink" onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your destination</h2>
+      <h3>A2 → B1 → B2</h3>
+      <p class="muted">Target: July 2027. Consistency matters more than perfection.</p>
+    </div>
+  </section>
+
+  <section id="grammar" class="section">
+    <div class="card">
+      <h2>Grammar classroom 📚</h2>
+      <p class="muted">Lesson 1 · Present Simple</p>
+      <h3>When do we use it?</h3>
+      <p>We use Present Simple for habits, routines and facts.</p>
+      <div class="word">
+        <strong>I study English every day.</strong>
+        Я изучаю английский каждый день.
+      </div>
+      <h3>Structure</h3>
+      <p> I / You / We / They + verb</p>
+      <p> He / She / It + verb + s</p>
+      <h3>Examples</h3>
+      <p>She works at school.</p>
+      <p>They speak English.</p>
+      <h3>Try it!</h3>
+      <p>Choose the correct answer:</p>
+      <p>She ___ English every evening.</p>
+      <button onclick="checkGrammar('a')">study</button>
+      <button onclick="checkGrammar('b')">studies</button>
+      <p id="grammarResult" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="vocabulary" class="section">
+    <div class="card">
+      <h2>Vocabulary studio 💬</h2>
+      <p class="muted">Everyday English · A2–B1</p>
+      <div class="word">
+        <strong id="word">Opportunity</strong>
+        <span id="translation">Возможность</span>
+      </div>
+      <div style="text-align:center">
+        <button onclick="nextWord()">Next word →</button>
+      </div>
+      <p id="example" class="muted">Example: This is a great opportunity.</p>
+    </div>
+  </section>
+
+  <section id="reading" class="section">
+    <div class="card">
+      <h2>Reading room 📖</h2>
+      <p class="muted">Level A2 · A new beginning</p>
+      <h3>A New Chapter</h3>
+      <p>Learning a new language can change the way we see the world. It helps us discover different cultures, meet new people and understand new ideas.</p>
+      <p>Anna studies English every day. Sometimes it is difficult, but she knows that small steps can lead to big achievements. She dreams of travelling and studying abroad.</p>
+      <h3>Questions</h3>
+      <p>1. What can learning a language help us discover?</p>
+      <p>2. How often does Anna study English?</p>
+      <p>3. What is her dream?</p>
+      <textarea placeholder="Write your answers here..."></textarea>
+    </div>
+  </section>
+
+  <section id="listening" class="section">
+    <div class="card">
+      <h2>Listening room 🎧</h2>
+      <p class="muted">Listen and repeat · A2</p>
+      <p>Listen to this short English text using your browser's speech function.</p>
+      <div class="word">
+        <p id="listenText">Hello! My name is Anna. I am learning English because I want to travel and meet people from different countries.</p>
+      </div>
+      <button class="primary" onclick="speakText()">▶ Listen</button>
+      <button onclick="speechSynthesis.cancel()">Stop</button>
+      <p class="muted">After listening, try to repeat the text aloud.</p>
+    </div>
+  </section>
+
+  <section id="writing" class="section">
+    <div class="card">
+      <h2>Writing workshop ✍️</h2>
+      <p class="muted">Today's task · A2–B1</p>
+      <h3>Introduce yourself</h3>
+      <p>Write 8–10 sentences about yourself, your interests, studies and dreams.</p>
+      <textarea id="writingText" rows="8" placeholder="Hello! My name is..."></textarea>
+      <p id="wordCount" class="muted">0 words</p>
+      <button onclick="countWords()">Count words</button>
+    </div>
+  </section>
+</main>
+
+<footer>MY ENGLISH ACADEMY · LEARN · GROW · DISCOVER</footer>
+
+<script>
+function show(id,btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function saveTasks() {
+  const checks=[...document.querySelectorAll('#tasks input')];
+  localStorage.setItem('academyTasks',JSON.stringify(checks.map(c=>c.checked)));
+  updateProgress();
+  alert('Your progress has been saved!');
+}
+
+function updateProgress() {
+  const checks=[...document.querySelectorAll('#tasks input')];
+  const saved=JSON.parse(localStorage.getItem('academyTasks')||'[]');
+  checks.forEach((c,i)=>c.checked=!!saved[i]);
+  const done=checks.filter(c=>c.checked).length;
+  document.getElementById('progressBar').style.width=(done/6*100)+'%';
+  document.getElementById('progressText').textContent=done+' of 6 tasks completed today';
+}
+
+const words=[
+ ['Opportunity','Возможность','This is a great opportunity.'],
+ ['Improve','Улучшать','I want to improve my English.'],
+ ['Experience','Опыт','It was an interesting experience.'],
+ ['Achieve','Достигать','You can achieve your goals.'],
+ ['Confident','Уверенный','I feel more confident now.'],
+ ['Challenge','Испытание','Learning a language is a challenge.']
+];
+let wi=0;
+function nextWord() {
+ wi=(wi+1)%words.length;
+ document.getElementById('word').textContent=words[wi][0];
+ document.getElementById('translation').textContent=words[wi][1];
+ document.getElementById('example').textContent=words[wi][2];
+}
+
+function checkGrammar(answer) {
+ document.getElementById('grammarResult').textContent=
+ answer==='b'?'Correct! Excellent work! 🌷':'Not quite. Remember: He / She / It + verb + s.';
+}
+
+function speakText() {
+ const text=document.getElementById('listenText').textContent;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-US';
+ utterance.rate=0.85;
+ speechSynthesis.speak(utterance);
+}
+
+function countWords() {
+ const text=document.getElementById('writingText').value.trim();
+ const count=text?text.split(/\s+/).length:0;
+ document.getElementById('wordCount').textContent=count+' words';
+}
+
+let seconds=1500,interval=null;
+function displayTimer() {
+ document.getElementById('timer').textContent=
+ String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+ String(seconds%60).padStart(2,'0');
+}
+function startTimer() {
+ if(interval)return;
+ interval=setInterval(()=>{
+  if(seconds>0){seconds--;displayTimer();}
+  else {clearInterval(interval);interval=null;alert('Study session complete!');}
+ },1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();seconds=1500;displayTimer();}
+
+updateProgress();
+displayTimer();
+</script>
+</body>
+</html>
